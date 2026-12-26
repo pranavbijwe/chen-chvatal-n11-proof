@@ -23,6 +23,11 @@ Complete machine-checked soundness formalization and multi-solver exact SAT proo
    - Includes an exact rational tight metric space on $`n = 10`$ points with exactly `10` distinct non-universal lines ([`verify/control_n10_r10_metric.json`](verify/control_n10_r10_metric.json)).
    - Independently audited across 12,016 exact finite metric spaces (including 8,000 non-Euclidean $`L_1`$, $`L_\infty`$, tree ultrametric, and $`\{1,2\}`$ metrics).
 
+### Scope of Lean 4 Formalization
+
+- **Formally kernel-checked in Lean 4 (`lean/ChenChvatalSoundness.lean`, zero Mathlib):** defines an abstract ordered distance codomain `OrderedDist` (with `intOrderedDist : OrderedDist Int` as a concrete instance), `MetricSpace`, `Between`, `Collinear`, and `Line`, and proves that every metric space satisfies Menger's axioms M0, M1, M2 (all three middle-point exclusions), and M3 (`metric_between_M0`, `metric_between_M1`, `metric_between_M2`, `metric_between_M2_all`, `metric_between_M3`), line-endpoint containment (`line_endpoints`), the non-endpoint line-membership equivalence `Line M x y z ↔ Collinear M x y z` (`line_nonendpoint_iff_collinear`), and permutation symmetry of collinearity (`collinear_symm_12`, `collinear_symm_23`).
+- **Proved in prose / verified computationally outside Lean 4:** Lean 4 does **not** formalize the CNF encoder, the conflict-free symmetry-breaking clauses, the line-cardinality bound for $`n \le 11`$, or the SAT UNSAT refutations themselves. The symmetry-breaking reduction is proved in [`PROOF.md`](PROOF.md), and the exhaustive UNSAT certifications for $`2 \le n \le 11`$ (plus tight $`R = n`$ SAT controls and 12,016 metric-space checks) are verified externally by `kissat404`, `cadical195`, and `cadical300` via [`verify/verify_cc_sat.py`](verify/verify_cc_sat.py).
+
 ## Quick Independent Replay
 
 ```bash
@@ -46,7 +51,7 @@ python3 verify/verify_cc_sat.py --min-n 2 --max-n 11 --solver cadical195 --parti
 ## Author & AI Assistance Disclosure
 
 - **Author:** Pranav Bijwe
-- **AI Assistance Disclosure:** This proof pipeline, SAT encoding, Lean 4 formalization, and independent adversarial refereeing were developed with the assistance of AI research agents (**Gemini 4 Neon** and **DeepSeek**). All claims are independently verifiable via the included Lean 4 proof and multi-solver SAT replay scripts.
+- **AI Assistance Disclosure:** This proof pipeline, SAT encoding, standalone Lean 4 soundness formalization, and independent adversarial refereeing were developed with the assistance of AI research agents (**Gemini 4 Neon** and **DeepSeek**). All claims are independently verifiable via the included Lean 4 soundness proof and multi-solver SAT replay scripts.
 
 ## License
 
